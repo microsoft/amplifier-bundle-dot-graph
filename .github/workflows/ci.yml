@@ -106,8 +106,13 @@ jobs:
         with:
           enable-caching: true
 
-      - name: Install graphviz
-        run: sudo apt-get update && sudo apt-get install -y graphviz
+      - name: Install and check Graphviz layout engines
+        # Ubuntu 26.04 splits this layout plugin out of the graphviz package.
+        # The module suite renders with neato as well as dot.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz libgvplugin-neato-layout8
+          printf '%s\n' 'digraph G { A -> B; }' | neato -Tsvg >/dev/null
 
       - name: Install dependencies
         working-directory: modules/${{ matrix.module }}

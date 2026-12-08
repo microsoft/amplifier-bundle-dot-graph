@@ -62,7 +62,7 @@ def test_render_with_neato_engine():
     """render_dot() with engine='neato' uses neato for layout."""
     result = render_dot(_SIMPLE_DOT, engine="neato")
 
-    assert result["success"] is True
+    assert result["success"] is True, result
     assert result["engine"] == "neato"
     assert os.path.exists(result["output_path"])
 

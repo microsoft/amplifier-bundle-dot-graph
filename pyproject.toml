@@ -12,6 +12,9 @@ authors = [
 [tool.setuptools]
 packages = []  # Bundle repo, not a Python library
 
+[tool.uv]
+package = false  # The Python tool is packaged separately in modules/tool-dot-graph.
+
 [tool.pytest.ini_options]
 # Scope default collection to tests/ only.
 # Module tests under modules/tool-dot-graph/tests/ require PYTHONPATH to be set
